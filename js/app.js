@@ -280,8 +280,67 @@
       b.addEventListener('click', () => alPulsar(n, b));
       cont.appendChild(b);
     });
+    encajarCasillas();
     actualizarCasillas();
   }
+
+  /* Coloca cada casilla en una posición exacta para que el mosaico quede
+     como un rectángulo perfecto, sin huecos, con 4, 6 u 8 columnas.
+     Respeta el orden de ordenCasillas todo lo posible. */
+  const TAMS = { '1': [1, 1], a: [2, 1], l: [1, 2], g: [2, 2] };
+  let colsEncajadas = 0;
+  function encajarCasillas() {
+    const cont = $('#calendario');
+    const cols = parseInt(getComputedStyle(cont).getPropertyValue('--cols'), 10) || 4;
+    if (cols === colsEncajadas) return;
+    const piezas = [...cont.children].map(b => {
+      const t = (b.className.match(/tam-(\w)/) || [])[1];
+      const [w, h] = TAMS[t] || TAMS['1'];
+      return { b, w, h, clave: t };
+    });
+    const area = piezas.reduce((s, p) => s + p.w * p.h, 0);
+    const limpiar = () => { piezas.forEach(p => { p.b.style.gridColumn = ''; p.b.style.gridRow = ''; }); cont.classList.remove('encajado'); };
+    if (area % cols) { limpiar(); colsEncajadas = cols; return; }
+    const filas = area / cols;
+    const ocupado = Array.from({ length: filas }, () => Array(cols).fill(false));
+    const usado = Array(piezas.length).fill(false);
+    const pos = [];
+    let pasos = 0;
+    const cabe = (r, c, p) => {
+      if (c + p.w > cols || r + p.h > filas) return false;
+      for (let i = 0; i < p.h; i++) for (let j = 0; j < p.w; j++) if (ocupado[r + i][c + j]) return false;
+      return true;
+    };
+    const marcar = (r, c, p, v) => { for (let i = 0; i < p.h; i++) for (let j = 0; j < p.w; j++) ocupado[r + i][c + j] = v; };
+    const resolver = () => {
+      if (++pasos > 200000) return false;
+      let r = -1, c = -1;
+      buscar: for (let i = 0; i < filas; i++) for (let j = 0; j < cols; j++) if (!ocupado[i][j]) { r = i; c = j; break buscar; }
+      if (r < 0) return true;
+      const probadas = new Set();
+      for (let k = 0; k < piezas.length; k++) {
+        const p = piezas[k];
+        if (usado[k] || probadas.has(p.clave)) continue;
+        probadas.add(p.clave);
+        if (!cabe(r, c, p)) continue;
+        usado[k] = true; marcar(r, c, p, true); pos[k] = [r, c];
+        if (resolver()) return true;
+        usado[k] = false; marcar(r, c, p, false);
+      }
+      return false;
+    };
+    if (!resolver()) { limpiar(); colsEncajadas = cols; return; }
+    piezas.forEach((p, k) => {
+      p.b.style.gridColumn = `${pos[k][1] + 1} / span ${p.w}`;
+      p.b.style.gridRow = `${pos[k][0] + 1} / span ${p.h}`;
+    });
+    cont.classList.add('encajado');
+    colsEncajadas = cols;
+  }
+  let encajeTimer;
+  const reencajar = () => { clearTimeout(encajeTimer); encajeTimer = setTimeout(encajarCasillas, 80); };
+  addEventListener('resize', reencajar);
+  if ('ResizeObserver' in window) new ResizeObserver(reencajar).observe($('#calendario'));
 
   let ultimosDisponibles = null;
   function actualizarCasillas() {

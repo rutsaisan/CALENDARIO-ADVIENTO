@@ -22,7 +22,7 @@ window.CALENDARIO = {
   anio: 2026,                         // Año del diciembre del calendario
   zonaHoraria: "Europe/Madrid",       // Hora de España
   nombreNovio: "Dani",                // ✏️ El nombre de tu novio
-  tuNombre: "Tu bruja favorita",    // ✏️ Tu nombre (para las firmas)
+  tuNombre: "Ru",    // ✏️ Tu nombre (para las firmas)
   apodoPareja: "Nosotros dos",        // ✏️ Vuestro apodo de pareja
   fechaInicioRelacion: "2026-09-19",  // ✏️ AAAA-MM-DD: el día que empezó todo
 
@@ -56,7 +56,7 @@ Este diciembre he querido regalarte algo distinto: un pequeño mundo hecho a man
 Cada día, del 1 al 24, se abrirá una casilla nueva con un regalo diferente: cartas, citas, juegos, recuerdos y alguna que otra sorpresa escondida. Algunas te harán reír, otras te harán pensar en nosotros… y espero que todas te hagan sonreír.
 
 Solo hay una regla: nada de hacer trampas. Cada regalo llega en su día. 😉`,
-    firma: "Con todo mi cariño, {yo}",
+    firma: "Con todo mi cariño, Tu bruja favorita",
     boton: "Empezar la aventura 🎁"
   },
 
@@ -70,6 +70,7 @@ Solo hay una regla: nada de hacer trampas. Cada regalo llega en su día. 😉`,
     "Este calendario está hecho con mucho amor (y algo de purpurina). 💫",
     "Respira hondo… huele a chocolate caliente y a nosotros. ☕",
     "Que la magia de hoy te pille sonriendo. 😊"
+    "✨DANI TONTO✨"
   ],
 
   /* ---------- 6. Mensajes al pulsar una casilla bloqueada ---------- */

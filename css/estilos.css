@@ -71,7 +71,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Tipografías decorativas ---------- */
 .titulo-script {
-  font-family: var(--f-script); font-weight: 400; margin: 0; line-height: 1.1;
+  font-family: var(--f-script); font-weight: 400; margin: 0; line-height: 1.2; padding: 0 .25em .05em; margin-inline: -.25em;
   background: linear-gradient(180deg, #fff6d8 10%, var(--dorado-claro) 45%, var(--dorado) 90%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 10px rgba(244, 220, 151, .35));
@@ -358,8 +358,8 @@ img { max-width: 100%; display: block; }
   clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .25)); animation: girar-suave 12s linear infinite;
 }
-.forma-estrella.tam-a .figura, .forma-estrella.tam-g .figura { inset: 6% auto 6% 50%; aspect-ratio: 1; height: 88%; transform: translateX(-50%); animation: none; }
-.forma-estrella .casilla-num { color: var(--sobre-acento); font-size: clamp(16px, 24cqmin, 80px); margin-top: 8%; text-shadow: none; }
+.forma-estrella .figura, .forma-estrella.tam-a .figura, .forma-estrella.tam-g .figura { inset: 6% auto 6% 50%; aspect-ratio: 1; height: 88%; width: auto; transform: translateX(-50%); animation: none; }
+.forma-estrella .casilla-num { color: var(--sobre-acento); font-size: clamp(16px, 24cqmin, 80px); margin-top: 10cqmin; text-shadow: none; }
 .color-crema.forma-estrella .figura, .color-dorado.forma-estrella .figura { background: linear-gradient(160deg, #e0475e, var(--acento) 55%, var(--vino)); }
 @keyframes girar-suave { to { transform: rotate(360deg); } }
 
@@ -885,3 +885,6 @@ img { max-width: 100%; display: block; }
 .sopa-celda.mal { animation: temblor .4s ease; }
 .sopa-final { margin-top: 14px; padding: 16px; border-radius: 18px; background: #fff8dc; animation: pop .5s; }
 .sopa-final[hidden] { display: none; }
+
+/* Colocación exacta de las casillas (la calcula app.js para que no queden huecos) */
+.calendario.encajado { grid-auto-flow: row; }
