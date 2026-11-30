@@ -1,0 +1,7 @@
+(Opcional) Pon aquí un archivo .mp3 si quieres que suene tu propia canción.
+Después escribe su ruta en js/datos.js, en musica.archivo, por ejemplo:
+
+  musica: { archivo: "assets/musica/nuestra-cancion.mp3", volumen: 0.45, sonarAlEmpezar: true }
+
+Si lo dejas vacío, suena una cajita de música navideña generada por la propia web.
+Usa solo música que tengas derecho a usar.

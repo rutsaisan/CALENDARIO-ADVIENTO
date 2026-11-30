@@ -1,0 +1,11 @@
+Pon aquí vuestras fotos (formato .jpg, .png o .webp).
+
+Nombres que usa el calendario por defecto (puedes cambiarlos en js/datos.js):
+  dia13.jpg          → carta con foto (día 13)
+  recuerdo1.jpg ...  → galería de recuerdos (día 17), del 1 al 5
+  sorpresa.jpg       → (opcional) foto de la última sorpresa del día 24
+
+Consejos:
+  · Mejor fotos cuadradas o verticales y de menos de 500 KB (que cargue rápido en el móvil).
+  · Cuidado con mayúsculas: "Foto.JPG" no es lo mismo que "foto.jpg" en GitHub Pages.
+  · Si una foto no existe, la web muestra un hueco que dice qué archivo falta.
