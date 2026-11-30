@@ -69,7 +69,7 @@ Solo hay una regla: nada de hacer trampas. Cada regalo llega en su día. 😉`,
     "Si los copos de nieve supieran cuánto te quiero, nevaría todo el año. ❄️",
     "Este calendario está hecho con mucho amor (y algo de purpurina). 💫",
     "Respira hondo… huele a chocolate caliente y a nosotros. ☕",
-    "Que la magia de hoy te pille sonriendo. 😊"
+    "Que la magia de hoy te pille sonriendo. 😊",
     "✨DANI TONTO✨"
   ],
 
@@ -81,6 +81,7 @@ Solo hay una regla: nada de hacer trampas. Cada regalo llega en su día. 😉`,
     "Paciencia, {nombre}: lo bueno se hace esperar ⏳",
     "Ni lo intentes, Papá Noel te está mirando 👀",
     "Este regalo está bajo llave hasta su día 🔐"
+    
   ],
 
   /* ---------- 7. Decoración del día (cambia cada día de diciembre) ---------- */
